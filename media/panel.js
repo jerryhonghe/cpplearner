@@ -4,6 +4,7 @@ const codeEl = document.getElementById('code');
 const statusEl = document.getElementById('status');
 const explanationEl = document.getElementById('explanation');
 const followupEl = document.getElementById('followup');
+const retryEl = document.getElementById('retry');
 const inputEl = document.getElementById('question');
 const askBtn = document.getElementById('ask');
 
@@ -14,10 +15,12 @@ window.addEventListener('message', (event) => {
       codeEl.textContent = msg.code;
       explanationEl.innerHTML = '';
       followupEl.style.display = 'none';
+      retryEl.style.display = 'none';
       break;
     case 'start':
       statusEl.textContent = '思考中…';
       statusEl.className = 'status';
+      retryEl.style.display = 'none';
       break;
     case 'render':
       statusEl.textContent = '';
@@ -36,6 +39,7 @@ window.addEventListener('message', (event) => {
     case 'error':
       statusEl.textContent = msg.message;
       statusEl.className = 'error';
+      retryEl.style.display = 'inline-block';
       break;
   }
 });
@@ -44,3 +48,5 @@ askBtn.onclick = () => {
   const q = inputEl.value.trim();
   if (q) { vscode.postMessage({ type: 'followup', question: q }); inputEl.value = ''; }
 };
+
+retryEl.onclick = () => vscode.postMessage({ type: 'retry' });

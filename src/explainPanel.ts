@@ -14,6 +14,7 @@ export class ExplainPanel {
   private selection?: CodeSelection;
   private config?: ExplainConfig;
   private lastExplanation = '';
+  private lastMessages?: ChatMessage[];
   private abort?: AbortController;
 
   static createOrShow(ctx: vscode.ExtensionContext, configProvider: ConfigProvider): ExplainPanel {
@@ -45,6 +46,10 @@ export class ExplainPanel {
         await this.handleFollowup(msg.question);
       } else if (msg.type === 'openSettings') {
         await vscode.commands.executeCommand('workbench.action.openSettings', 'cppExplain');
+      } else if (msg.type === 'retry') {
+        if (this.lastMessages) {
+          await this.run(this.lastMessages);
+        }
       }
     });
   }
@@ -70,6 +75,7 @@ export class ExplainPanel {
     this.abort?.abort();
     const controller = new AbortController();
     this.abort = controller;
+    this.lastMessages = messages;
     this.lastExplanation = '';
     this.post({ type: 'start' });
     try {
@@ -112,6 +118,7 @@ export class ExplainPanel {
   <div id="code"></div>
   <div id="status" class="status"></div>
   <div id="explanation"></div>
+  <button id="retry" style="display:none">重试</button>
   <div id="followup">
     <input id="question" type="text" placeholder="继续追问…" />
     <button id="ask">提问</button>
