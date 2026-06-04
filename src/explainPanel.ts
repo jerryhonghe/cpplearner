@@ -1,5 +1,6 @@
 // src/explainPanel.ts
 import * as vscode from 'vscode';
+import { randomBytes } from 'crypto';
 import { marked } from 'marked';
 import { CodeSelection, ExplainConfig, ChatMessage, ConfigResult } from './types';
 import { streamCompletion, LlmError } from './llmClient';
@@ -81,6 +82,9 @@ export class ExplainPanel {
       }
       this.post({ type: 'done' });
     } catch (e) {
+      if (this.abort?.signal.aborted) {
+        return;
+      }
       const message = e instanceof LlmError ? e.message : e instanceof Error ? e.message : String(e);
       this.post({ type: 'error', message });
     }
@@ -94,7 +98,7 @@ export class ExplainPanel {
     const webview = this.panel.webview;
     const scriptUri = webview.asWebviewUri(vscode.Uri.joinPath(extensionUri, 'media', 'panel.js'));
     const styleUri = webview.asWebviewUri(vscode.Uri.joinPath(extensionUri, 'media', 'panel.css'));
-    const nonce = String(Date.now());
+    const nonce = randomBytes(16).toString('hex');
     return `<!DOCTYPE html>
 <html lang="zh">
 <head>
