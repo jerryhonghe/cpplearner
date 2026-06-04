@@ -68,21 +68,22 @@ export class ExplainPanel {
 
   private async run(messages: ChatMessage[]): Promise<void> {
     this.abort?.abort();
-    this.abort = new AbortController();
+    const controller = new AbortController();
+    this.abort = controller;
     this.lastExplanation = '';
     this.post({ type: 'start' });
     try {
       for await (const delta of streamCompletion({
         messages,
         config: this.config!,
-        signal: this.abort.signal,
+        signal: controller.signal,
       })) {
         this.lastExplanation += delta;
         this.post({ type: 'render', html: marked.parse(this.lastExplanation) as string });
       }
       this.post({ type: 'done' });
     } catch (e) {
-      if (this.abort?.signal.aborted) {
+      if (controller.signal.aborted) {
         return;
       }
       const message = e instanceof LlmError ? e.message : e instanceof Error ? e.message : String(e);
