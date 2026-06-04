@@ -1,0 +1,80 @@
+{
+  "name": "cpp-explain",
+  "displayName": "C++ 语法讲解",
+  "description": "选中 C++ 代码,用 LLM 为初学者讲解语法",
+  "version": "0.0.1",
+  "publisher": "local",
+  "engines": { "vscode": "^1.85.0" },
+  "main": "./out/extension.js",
+  "categories": ["Education", "Other"],
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      { "command": "cppExplain.explain", "title": "讲解这段 C++", "category": "C++ 讲解" },
+      { "command": "cppExplain.setApiKey", "title": "设置 API key", "category": "C++ 讲解" }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "cppExplain.explain",
+          "when": "editorHasSelection && resourceLangId == cpp",
+          "group": "navigation"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "cppExplain.explain",
+        "key": "ctrl+alt+e",
+        "mac": "cmd+alt+e",
+        "when": "editorTextFocus && editorHasSelection && resourceLangId == cpp"
+      }
+    ],
+    "configuration": {
+      "title": "C++ 讲解",
+      "properties": {
+        "cppExplain.provider": {
+          "type": "string",
+          "enum": ["openai", "claude", "compatible"],
+          "default": "openai",
+          "description": "LLM 厂商"
+        },
+        "cppExplain.baseURL": {
+          "type": "string",
+          "default": "",
+          "description": "API base URL(留空用厂商默认;compatible 必填)"
+        },
+        "cppExplain.model": {
+          "type": "string",
+          "default": "",
+          "description": "模型名(留空用厂商默认;compatible 必填)"
+        },
+        "cppExplain.explainLanguage": {
+          "type": "string",
+          "enum": ["zh", "en"],
+          "default": "zh",
+          "description": "讲解语言"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test:unit": "vitest run",
+    "test:integration": "node ./out/test/integration/runTest.js"
+  },
+  "dependencies": {
+    "marked": "^4.3.0"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^20.19.41",
+    "@types/vscode": "^1.120.0",
+    "@vscode/test-electron": "^2.5.2",
+    "glob": "^10.5.0",
+    "mocha": "^10.8.2",
+    "typescript": "^5.9.3",
+    "vitest": "^1.6.1"
+  }
+}

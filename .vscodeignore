@@ -1,0 +1,6 @@
+src/**
+.vscode/**
+docs/**
+**/*.map
+tsconfig.json
+vitest.config.ts
