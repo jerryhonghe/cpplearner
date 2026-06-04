@@ -4,14 +4,27 @@
   "description": "选中 C++ 代码,用 LLM 为初学者讲解语法",
   "version": "0.0.1",
   "publisher": "local",
-  "engines": { "vscode": "^1.85.0" },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
   "main": "./out/extension.js",
-  "categories": ["Education", "Other"],
+  "categories": [
+    "Education",
+    "Other"
+  ],
   "activationEvents": [],
   "contributes": {
     "commands": [
-      { "command": "cppExplain.explain", "title": "讲解这段 C++", "category": "C++ 讲解" },
-      { "command": "cppExplain.setApiKey", "title": "设置 API key", "category": "C++ 讲解" }
+      {
+        "command": "cppExplain.explain",
+        "title": "讲解这段 C++",
+        "category": "C++ 讲解"
+      },
+      {
+        "command": "cppExplain.setApiKey",
+        "title": "设置 API key",
+        "category": "C++ 讲解"
+      }
     ],
     "menus": {
       "editor/context": [
@@ -35,7 +48,11 @@
       "properties": {
         "cppExplain.provider": {
           "type": "string",
-          "enum": ["openai", "claude", "compatible"],
+          "enum": [
+            "openai",
+            "claude",
+            "compatible"
+          ],
           "default": "openai",
           "description": "LLM 厂商"
         },
@@ -51,7 +68,10 @@
         },
         "cppExplain.explainLanguage": {
           "type": "string",
-          "enum": ["zh", "en"],
+          "enum": [
+            "zh",
+            "en"
+          ],
           "default": "zh",
           "description": "讲解语言"
         }
@@ -68,6 +88,7 @@
     "marked": "^4.3.0"
   },
   "devDependencies": {
+    "@types/marked": "^5.0.2",
     "@types/mocha": "^10.0.10",
     "@types/node": "^20.19.41",
     "@types/vscode": "^1.120.0",

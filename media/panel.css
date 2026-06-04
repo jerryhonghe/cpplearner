@@ -1,0 +1,11 @@
+/* media/panel.css */
+body { font-family: var(--vscode-font-family); padding: 12px; color: var(--vscode-foreground); }
+#code { background: var(--vscode-textCodeBlock-background); padding: 8px; border-radius: 4px;
+        white-space: pre-wrap; font-family: var(--vscode-editor-font-family); margin-bottom: 12px; }
+#explanation pre { background: var(--vscode-textCodeBlock-background); padding: 8px; border-radius: 4px; overflow-x: auto; }
+.status { color: var(--vscode-descriptionForeground); font-style: italic; }
+.error { color: var(--vscode-errorForeground); }
+button { margin-top: 8px; padding: 4px 10px; cursor: pointer;
+         background: var(--vscode-button-background); color: var(--vscode-button-foreground); border: none; border-radius: 3px; }
+#followup { display: none; margin-top: 16px; }
+#followup input { width: 70%; padding: 4px; }
